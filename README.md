@@ -27,6 +27,10 @@ You can also hand off requests through a shared document. If the user and projec
 
 Read [Team setup](skills/agent-conbination/references/setup.md) to assign roles and [Handoffs and reviews](skills/agent-conbination/references/handoff.md) to work through an individual request.
 
+Before assigning, launching, or retrying a task, use the [invocation checks](skills/agent-conbination/references/agent-invocation.md). For Gemini via Antigravity, prepare a handoff for the user to send in their own session. Automated Gemini access requires a separately authorized official API route. [Antigravity and Gemini](skills/agent-conbination/references/agy-cli-restriction.md)
+
+A project can appoint a [coordinator](skills/agent-conbination/references/setup.md#when-to-involve-a-coordinator) for changes that span owners, milestones, or reviews that need a design discussion.
+
 ## License
 
 The skill and its documentation are available under the [MIT License](LICENSE). When redistributing the skill, include the [license in the skill folder](skills/agent-conbination/LICENSE).
