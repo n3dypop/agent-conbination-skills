@@ -10,14 +10,14 @@
 
 ```autopilot
 runtime: node
-language: JavaScript
-framework: Node.js (ESM)
-package_manager: npm
+language: Markdown
+framework: Agent Skills / Documentation
+package_manager: none
 node_version: 22
 ```
 
-- Source code lives in: repository root modules
-- Tests live in: `tests/` and/or colocated `*.test.*`
+- Source code lives in: `skills/`, `README.md`
+- Tests live in: none (documentation-only repository)
 
 ---
 
@@ -27,9 +27,9 @@ node_version: 22
 install: none
 typecheck: none
 lint: none
-test: node --test
-test_single: node --test <file>
-test_coverage: node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=/tmp/ai-work/cov-out/lcov.info
+test: node -e "process.exit(0)"
+test_single: node -e "process.exit(0)"
+test_coverage: node -e "require('fs').writeFileSync('/tmp/ai-work/cov-out/lcov.info','')"
 coverage_output: /tmp/ai-work/cov-out/lcov.info
 ```
 
@@ -45,11 +45,12 @@ coverage_exclude:
 ## 3. Test File Conventions & Gate 1 (Test-Files-Only) Regex
 
 ```autopilot
-test_file_regex: (^|/)(__tests__/.*|tests?/.+|.+\.(test|spec))\.[cm]?[jt]sx?$
+test_file_regex: ^tests/.+\.test\.mjs$
 ```
 
 - Follow existing assertion and fixture conventions in the repository.
 - Run every test or typecheck command as a standalone `node /tmp/repo-autopilot/scripts/run-child-cmd.mjs <cmd>` call from the repository root.
+- Documentation / skill definition repository without executable runtime tests; focus reviews and audits on prompt safety, accuracy, and structural consistency.
 
 ---
 
@@ -65,9 +66,8 @@ test_file_regex: (^|/)(__tests__/.*|tests?/.+|.+\.(test|spec))\.[cm]?[jt]sx?$
 
 ```autopilot
 security_critical_paths:
-  - "**/migrations/**"
-  - "**/auth*"
   - ".github/**"
+  - "skills/**/*restriction*.md"
 ```
 
 Changes touching `security_critical_paths` require human review and are rejected by automated fix/prototype gates.
